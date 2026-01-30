@@ -1,0 +1,37 @@
+const textInput = document.getElementById("textInput");
+const textColor = document.getElementById("textColor");
+const customText = document.getElementById("customText");
+const imageUpload = document.getElementById("imageUpload");
+const customImage = document.getElementById("customImage");
+const shirtColor = document.getElementById("shirtColor");
+const shirtBase = document.getElementById("shirtBase");
+
+textInput.addEventListener("input", () => {
+  customText.textContent = textInput.value;
+});
+
+textColor.addEventListener("input", () => {
+  customText.style.color = textColor.value;
+});
+
+imageUpload.addEventListener("change", e => {
+  const reader = new FileReader();
+  reader.onload = () => {
+    customImage.src = reader.result;
+  };
+  reader.readAsDataURL(e.target.files[0]);
+});
+
+shirtColor.addEventListener("change", () => {
+  if (shirtColor.value === "black") {
+    shirtBase.src = "https://i.imgur.com/4AiXzf8.png";
+  } else if (shirtColor.value === "gray") {
+    shirtBase.src = "https://i.imgur.com/jT2G5pF.png";
+  } else {
+    shirtBase.src = "https://i.imgur.com/QZ6ZKQp.png";
+  }
+});
+
+document.getElementById("addToCart").addEventListener("click", () => {
+  alert("Item added to cart (cart coming next)");
+});
